@@ -4,10 +4,16 @@
 [[plugin]]
 id = "spinualexandru/token-top"
 name = "Token Top"
-version = "0.13.1"
+version = "0.14.0"
 author = "spinualexandru"
 license = "MIT"
 icon = "sparkles"
 description = "Track Codex, Claude Code, and OpenCode Go quota usage and local session statistics from the bar."
-plugin_api = 43
+plugin_api = 60
 tags = ["productivity", "utility"]
+
+# Newest revision for Noctalia versions below plugin_api 60 (5.4 to 5.6).
+[[plugin.release]]
+plugin_api = 43
+version = "0.13.1"
+rev = "92c6becb6f8e04f697aeeee0a86f84839aa3c124"

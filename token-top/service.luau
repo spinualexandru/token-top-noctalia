@@ -10,7 +10,7 @@ local CLAUDE_USAGE_URL = "https://api.anthropic.com/api/oauth/usage"
 local OPENCODE_USAGE_URL = "https://opencode.ai/zen/go/v1/usage"
 local OPENCODE_STATUS_URL = "https://opencode.ai/console/api/go/status"
 local OPENCODE_PROVIDER_ID = "opencode-go"
-local USER_AGENT = "Noctalia-token-top/0.13.1"
+local USER_AGENT = "Noctalia-token-top/0.14.0"
 local POLL_SECONDS = 5 * 60
 local CLAUDE_RATE_LIMIT_BACKOFF_SECONDS = 15 * 60
 local CLAUDE_MAX_BACKOFF_SECONDS = 60 * 60
@@ -1728,7 +1728,7 @@ local function refreshClaudeUsage()
       return
     end
     if response.status == 429 then
-      -- plugin_api 43 only exposes ok/status/body, so Retry-After is unavailable.
+      -- plugin_api 60 still only exposes ok/status/body, so Retry-After is unavailable.
       -- Back off from response time; a slow response must not consume the cooldown.
       provider.rateLimitBackoff = math.min(
         math.max(CLAUDE_RATE_LIMIT_BACKOFF_SECONDS, provider.rateLimitBackoff * 2),

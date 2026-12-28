@@ -914,34 +914,25 @@ local function overviewContent()
   return children
 end
 
-local function tabButton(key, label, callback)
-  return ui.button({
-    key = "tab_" .. key,
-    text = label,
-    variant = activeTab == key and "primary" or "ghost",
-    onClick = callback,
-    flexGrow = 1,
-  })
-end
-
 local function tabRail()
-  local buttons = {
-    tabButton("overview", tr("tabs.overview"), "selectOverview"),
-  }
+  local options = { { label = tr("tabs.overview"), value = "overview" } }
+  local selectedIndex = 0
   for _, providerName in ipairs(enabledProviderNames()) do
-    table.insert(
-      buttons,
-      tabButton(providerName, tr(PROVIDERS[providerName].tabLabelKey), PROVIDERS[providerName].detailsCallback)
-    )
+    if providerName == activeTab then
+      selectedIndex = #options
+    end
+    table.insert(options, { label = tr(PROVIDERS[providerName].tabLabelKey), value = providerName })
   end
-  return ui.row({
-    fill = "surface_container",
-    radius = 12,
-    paddingH = 4,
-    paddingV = 4,
-    gap = 3,
-    align = "center",
-  }, buttons)
+  -- Segments keep their natural width, so center the control instead of
+  -- stretching its background past the last tab.
+  return ui.row({ justify = "center" }, {
+    ui.segmented({
+      key = "tabs",
+      options = options,
+      selectedIndex = selectedIndex,
+      onChange = "selectTab",
+    }),
+  })
 end
 
 local function connectedCount()
@@ -1020,8 +1011,8 @@ function onConfigChanged()
   render()
 end
 
-function selectOverview()
-  activeTab = "overview"
+function selectTab(_index, value)
+  activeTab = value
   render()
 end
 
